@@ -187,16 +187,17 @@ declare
   v_new_elo_a double precision;
   v_new_elo_b double precision;
 begin
-  -- Reset all players to baseline
+  -- Reset all players to baseline (WHERE true satisfies Supabase pg_safeupdate)
   update public.players
   set elo = v_base_elo,
       wins = 0,
       losses = 0,
       draws = 0,
-      matches_played = 0;
+      matches_played = 0
+  where true;
 
   -- Rebuild elo_history from scratch
-  delete from public.elo_history;
+  delete from public.elo_history where true;
 
   -- Process every completed match in strict chronological order
   for v_match in
