@@ -1,0 +1,25 @@
+-- =============================================================================
+-- CUBE ELO — Hướng dẫn thiết lập Admin đầu tiên (CHẠY THỦ CÔNG trong SQL Editor)
+-- =============================================================================
+--
+-- BƯỚC 1: Tắt đăng ký công khai (Public Sign-Up):
+--   Vào Supabase Dashboard -> Authentication -> Providers -> Email
+--   Tắt "Enable Sign Ups" (hoặc tắt "Allow new users to sign up").
+--
+-- BƯỚC 2: Tạo tài khoản Admin thủ công:
+--   Vào Supabase Dashboard -> Authentication -> Users -> Add User -> Create New User
+--   Nhập email và mật khẩu mạnh cho admin, bật "Auto Confirm User".
+--   Sao chép User UID (UUID).
+--
+-- BƯỚC 3: Gán quyền ADMIN trong bảng public.profiles (thay YOUR_ADMIN_USER_UUID):
+--
+--   insert into public.profiles (id, role)
+--   values ('YOUR_ADMIN_USER_UUID', 'ADMIN')
+--   on conflict (id) do update set role = 'ADMIN';
+--
+-- BƯỚC 4: Kiểm tra quyền:
+--   select * from public.profiles;
+--
+-- LƯU Ý BẢO MẬT:
+-- - Tuyệt đối KHÔNG đưa `service_role` key vào file `.env` frontend hoặc mã nguồn client.
+-- - Chỉ sử dụng `VITE_SUPABASE_URL` và `VITE_SUPABASE_ANON_KEY`.
