@@ -49,8 +49,7 @@ export function HomePage() {
             <span>Rubik 3×3 • BO3 tùy chỉnh • K = 32</span>
           </div>
           <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Xếp hạng đối đầu,
-            <br className="hidden sm:block" /> tối giản và minh bạch.
+            Bảng xếp hạng
           </h1>
           <p className="max-w-xl text-sm leading-relaxed text-neutral-400">
             Theo dõi thứ hạng Elo và lịch sử đấu BO3 trực tiếp theo thời gian thực. Mọi người chơi bắt đầu từ <span className="font-medium text-neutral-200">1000 Elo</span>.
