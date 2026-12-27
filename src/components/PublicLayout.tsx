@@ -1,13 +1,33 @@
 import { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { History, Home, Menu, Shield, Trophy, X } from 'lucide-react';
+import { IconHistory, IconHome, IconTrophy } from '@tabler/icons-react';
 import { CubeEloLogo } from '@/components/CubeEloLogo';
 import { ConfigBanner } from '@/components/ConfigBanner';
+import { FloatingDock } from '@/components/ui/floating-dock';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Trang chủ', icon: Home, end: true },
   { to: '/leaderboard', label: 'Bảng xếp hạng', icon: Trophy },
   { to: '/matches', label: 'Lịch sử trận đấu', icon: History },
+];
+
+const DOCK_ITEMS = [
+  {
+    title: 'Trang chủ',
+    icon: <IconHome className="h-full w-full text-neutral-200" />,
+    href: '/',
+  },
+  {
+    title: 'Bảng xếp hạng',
+    icon: <IconTrophy className="h-full w-full text-neutral-200" />,
+    href: '/leaderboard',
+  },
+  {
+    title: 'Lịch sử trận đấu',
+    icon: <IconHistory className="h-full w-full text-neutral-200" />,
+    href: '/matches',
+  },
 ];
 
 export function PublicLayout() {
@@ -117,7 +137,7 @@ export function PublicLayout() {
             <Outlet />
           </main>
 
-          <footer className="border-t border-border/70 px-4 py-4 text-[11px] text-neutral-500 sm:px-6 lg:px-8">
+          <footer className="border-t border-border/70 px-4 py-4 pb-20 text-[11px] text-neutral-500 sm:px-6 lg:px-8 lg:pb-24">
             <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
               <span>
                 <strong className="font-semibold text-neutral-300">CUBE ELO</strong> — Thể thức đối đầu 3×3 tùy chỉnh (BO3), không phải thể thức WCA chính thức.
@@ -127,6 +147,13 @@ export function PublicLayout() {
           </footer>
         </div>
       </div>
+
+      {/* Floating Dock Navigation */}
+      <FloatingDock
+        items={DOCK_ITEMS}
+        desktopClassName="fixed bottom-4 left-1/2 -translate-x-1/2 z-50"
+        mobileClassName="fixed bottom-4 right-4 z-50"
+      />
     </div>
   );
 }
